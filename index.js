@@ -196,9 +196,15 @@ export function getCompoundTime(start, rate, target) {
  * moveWater(7, 3); // 1
  */
 export function moveWater(colander, bucket) {
+  if (colander <= 0) return undefined;
+  if (bucket <= 0) return 0;
+  if (colander >= bucket) return 1;
+  if (colander === 1) return bucket;
+
   let totaltrips = 0;
   let watercups = 0;
   let colanderamount = colander;
+
   while (watercups < bucket) {
     watercups += colanderamount;
     totaltrips++;

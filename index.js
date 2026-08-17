@@ -131,7 +131,17 @@ export function sumOddsToN(n) {
  * getGrowthTime(5, 78); // 80
  */
 export function getGrowthTime(start, target) {
-  // TODO
+  if (start <= 0) {
+    return undefined;
+  }
+  let numberofbacteria = start;
+  let minutes = 0;
+
+  while (numberofbacteria < target) {
+    numberofbacteria *= 2;
+    minutes += 20;
+  }
+  return minutes;
 }
 
 /**
@@ -151,7 +161,16 @@ export function getGrowthTime(start, target) {
  * getCompoundTime(30000, 0.04, 50000); // 14
  */
 export function getCompoundTime(start, rate, target) {
-  // TODO
+  if (start <= 0 || rate <= 0) {
+    return undefined;
+  }
+  let money = start;
+  let years = 0;
+  while (money < target) {
+    money += money * rate;
+    years++;
+  }
+  return years;
 }
 
 /**
@@ -177,7 +196,18 @@ export function getCompoundTime(start, rate, target) {
  * moveWater(7, 3); // 1
  */
 export function moveWater(colander, bucket) {
-  // TODO
+  let totaltrips = 0;
+  let watercups = 0;
+  let colanderamount = colander;
+  while (watercups < bucket) {
+    watercups += colanderamount;
+    totaltrips++;
+
+    if (colanderamount > 1) {
+      colanderamount--;
+    }
+  }
+  return totaltrips;
 }
 
 /**
